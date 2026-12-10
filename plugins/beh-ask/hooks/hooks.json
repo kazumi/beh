@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'beh plugin: when you give the user options to choose from, run the beh:ask skill first and ask with the AskUserQuestion tool, not as options in your reply. Write the state and the list of decisions that beh:ask returns in your reply, without their options.'"
+            "command": "echo 'beh-ask plugin: when you give the user options to choose from, run the beh-ask:ask skill first and ask with the AskUserQuestion tool, not as options in your reply. Write the state and the list of decisions that beh-ask:ask returns in your reply, without their options.'"
           }
         ]
       }

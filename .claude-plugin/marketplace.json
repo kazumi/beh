@@ -9,6 +9,11 @@
       "name": "beh",
       "source": "./",
       "description": "Behavioral Diff: for a commit, PR, or issue, writes out which behavior a code change alters, under which conditions, and how."
+    },
+    {
+      "name": "beh-ask",
+      "source": "./plugins/beh-ask",
+      "description": "Experimental: splits the options Claude gives you into the decisions they contain and shows what each option leads to. Adds hooks to every session; slow and costly."
     }
   ]
 }

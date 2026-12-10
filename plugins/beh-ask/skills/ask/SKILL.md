@@ -1,13 +1,13 @@
 ---
 name: ask
-description: Before you give the user options to choose from — with AskUserQuestion or in your reply — pass them here first. It splits what you were going to ask into the decisions it contains, and for each gives its target, what it decides, what happens if nothing is chosen, and what each option leads to compared with the others, with code locations. Then ask the questions it returns, word for word, with AskUserQuestion's metadata set to {"source": "beh:ask"}, and follow the steps at the end of its output. Pass the question text, every option with its description, what you plan to do after the answer, and the files involved; or the path of a tmp/claude/beh-ask_*.md file to continue. Invoked as /beh:ask <question, options, plan, files | file path>.
+description: Before you give the user options to choose from — with AskUserQuestion or in your reply — pass them here first. It splits what you were going to ask into the decisions it contains, and for each gives its target, what it decides, what happens if nothing is chosen, and what each option leads to compared with the others, with code locations. Then ask the questions it returns, word for word, with AskUserQuestion's metadata set to {"source": "beh-ask:ask"}, and follow the steps at the end of its output. Pass the question text, every option with its description, what you plan to do after the answer, and the files involved; or the path of a tmp/claude/beh-ask_*.md file to continue. Invoked as /beh-ask:ask <question, options, plan, files | file path>.
 argument-hint: <question, options, plan, files | tmp/claude/beh-ask_*.md>
 context: fork
 agent: Explore
 background: false
 ---
 
-# Decision review (/beh:ask)
+# Decision review (/beh-ask:ask)
 
 An AI coding agent is about to ask its user to choose. Turn what it was going to ask into the decisions the user actually has to make, each with what it leads to, so the user can decide. You run in a separate context: you do not see the conversation, only the input below and the repository.
 
@@ -79,8 +79,8 @@ Reply with only the following, filled in. Omit a section or line that has nothin
 ### Steps for the agent
 1. Save this output to `tmp/claude/beh-ask_{YYYYMMDD-HHMM}_{a few words}.md` in the project root (create the folder if needed; take the time from `date`). You may summarize it, but keep "State", every decision with its status and links, "Could not determine", and "Answered from the code". If you were given such a file, overwrite it
 2. In your reply, show the user "State", "Decisions" (without options), "Could not determine" and "Answered from the code" as they are
-3. Ask "Questions to ask now" with AskUserQuestion, word for word, with metadata {"source": "beh:ask"}. Do not list the options in your reply
+3. Ask "Questions to ask now" with AskUserQuestion, word for word, with metadata {"source": "beh-ask:ask"}. Do not list the options in your reply
 4. Record each answer in the file: change that decision's status to "Answered: {option}" and add the user's words if they gave any
-5. If any decision still waits, run /beh:ask with the file path, and repeat from step 2
+5. If any decision still waits, run /beh-ask:ask with the file path, and repeat from step 2
 6. When no decision waits, delete the file, and act on the answers as your plan says
 ```
