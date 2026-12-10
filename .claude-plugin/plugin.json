@@ -1,0 +1,9 @@
+{
+  "name": "beh",
+  "description": "Behavioral Diff: for a commit, PR, or issue, writes out which behavior a code change alters, under which conditions, and how.",
+  "author": {
+    "name": "Kazumi ASAKURA"
+  },
+  "repository": "https://github.com/kazumi/beh",
+  "license": "MIT"
+}
