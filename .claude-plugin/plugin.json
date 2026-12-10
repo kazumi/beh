@@ -1,5 +1,6 @@
 {
   "name": "beh",
+  "version": "1.0.0",
   "description": "Behavioral Diff: for a commit, PR, or issue, writes out which behavior a code change alters, under which conditions, and how.",
   "author": {
     "name": "Kazumi ASAKURA"

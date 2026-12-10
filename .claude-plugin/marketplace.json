@@ -1,0 +1,14 @@
+{
+  "name": "beh",
+  "description": "Behavioral Diff for code review",
+  "owner": {
+    "name": "Kazumi ASAKURA"
+  },
+  "plugins": [
+    {
+      "name": "beh",
+      "source": "./",
+      "description": "Behavioral Diff: for a commit, PR, or issue, writes out which behavior a code change alters, under which conditions, and how."
+    }
+  ]
+}
