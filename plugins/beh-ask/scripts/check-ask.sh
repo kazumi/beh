@@ -8,6 +8,6 @@ if grep -Eq '"source"[[:space:]]*:[[:space:]]*"beh-ask:ask"'; then
 fi
 
 cat >&2 <<'MSG'
-These options have not been through /beh-ask:ask. Before asking the user, run the beh-ask:ask skill with the question text, every option with its description, what you plan to do after the answer, and the files involved. Then follow the "Steps for the agent" at the end of its output: ask its questions word for word, with metadata {"source": "beh-ask:ask"}.
+These options have not been through /beh-ask:ask. Before asking the user, run the beh-ask:ask skill with the question text, every option with its description, what has already been decided in the conversation, what you plan to do after the answer, and the files involved. Then follow the "Steps for the agent" at the end of its output: ask its questions word for word, with metadata {"source": "beh-ask:ask"}.
 MSG
 exit 2

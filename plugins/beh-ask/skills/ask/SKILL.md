@@ -1,7 +1,7 @@
 ---
 name: ask
-description: Before you give the user options to choose from — with AskUserQuestion or in your reply — pass them here first. It splits what you were going to ask into the decisions it contains, and for each gives its target, what it decides, what happens if nothing is chosen, what each option leads to compared with the others, and a recommendation, with code locations. Then ask the questions it returns, word for word, with AskUserQuestion's metadata set to {"source": "beh-ask:ask"}, and follow the steps at the end of its output. Pass the question text, every option with its description, what you plan to do after the answer, and the files involved; or the path of a tmp/claude/beh-ask_*.md file to continue. Invoked as /beh-ask:ask <question, options, plan, files | file path>.
-argument-hint: <question, options, plan, files | tmp/claude/beh-ask_*.md>
+description: Before you give the user options to choose from — with AskUserQuestion or in your reply — pass them here first. It splits what you were going to ask into the decisions it contains, and for each gives its target, what it decides, what happens if nothing is chosen, what each option leads to compared with the others, and a recommendation, with code locations. Then ask the questions it returns, word for word, with AskUserQuestion's metadata set to {"source": "beh-ask:ask"}, and follow the steps at the end of its output. Pass the question text, every option with its description, what has already been decided in the conversation, what you plan to do after the answer, and the files involved; or the path of a tmp/claude/beh-ask_*.md file to continue. Invoked as /beh-ask:ask <question, options, decided so far, plan, files | file path>.
+argument-hint: <question, options, decided so far, plan, files | tmp/claude/beh-ask_*.md>
 context: fork
 agent: Explore
 background: false
@@ -27,7 +27,7 @@ If the input is the path of a `tmp/claude/beh-ask_*.md` file, read it: it is you
 
 ## Procedure
 
-1. **State.** Collect the facts the question depends on, checked against the code (`file:line`). Mark anything the input claims but the code contradicts
+1. **State.** Collect the facts the question depends on, checked against the code (`file:line`). Mark anything the input claims but the code contradicts. What the input says was already decided in the conversation is a fact too: write it as "Decided in the conversation (from the input)", not under "Could not determine"
 2. **Split into decisions.** Find each separate thing the user has to decide. Classify it:
    - Approve or undo a change already made: one decision per change (e.g. per commit)
    - Choose an approach (design, library, structure)
