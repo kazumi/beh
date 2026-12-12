@@ -1,6 +1,6 @@
 {
   "name": "beh-ask",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Experimental: before Claude gives you options to choose from, splits them into the decisions they contain and shows what each option leads to. Adds hooks to every session; slow and costly.",
   "author": {
     "name": "Kazumi ASAKURA"

@@ -41,7 +41,7 @@ See `skills/beh/references/output-template.md` for the detailed format.
 
 ## beh-ask (experimental)
 
-When Claude is about to give you options to choose from, beh-ask turns them into the decisions you actually have to make, and for each shows its target, what happens if nothing is chosen, and what each option leads to compared with the others, with code locations. A question like "what should we do next?" becomes the decisions inside it. Facts that the code answers are answered instead of asked.
+When Claude is about to give you options to choose from, beh-ask turns them into the decisions you actually have to make, and for each shows its target, what happens if nothing is chosen, what each option leads to compared with the others, and a recommended option with its reason, with code locations. Each question also has a "Leave it to you" option. A question like "what should we do next?" becomes the decisions inside it. Facts that the code answers are answered instead of asked.
 
 How it works:
 
