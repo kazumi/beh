@@ -41,31 +41,33 @@ See `skills/beh/references/output-template.md` for the detailed format.
 
 ## beh-ask (experimental)
 
-When Claude is about to give you options to choose from, beh-ask turns them into the decisions you actually have to make, and for each shows its target, what happens if nothing is chosen, what each option leads to compared with the others, and a recommended option with its reason, with code locations. Each question also has a "Leave it to you" option. A question like "what should we do next?" becomes the decisions inside it. Facts that the code answers are answered instead of asked. Before any of this, it checks whether the question should be asked at all, reading your own messages in the session transcript: if you asked something that has not been answered yet, if your words or a recorded decision already give the answer, or if the options rest on a premise you did not state, Claude answers, reports what it decided, or rebuilds the question instead of asking. It decides alone only what your own words or a recorded decision answer and what can be undone; push, delete, publish and the like are always asked, and when the check is unsure, it asks.
+When Claude is about to ask you to choose, beh-ask prepares the question so that you can decide: what you are deciding, what each option changes, what it gives up compared with the others, whether it can be undone, and a recommended option with its reason (or why none is recommended), with code locations. What your own words, your standing instructions or the code already settle is not asked: Claude is told what to do instead, and you are shown what was not asked and on what grounds. You make the decision; beh-ask prepares it.
 
 Its goal is not to ask less, but to keep your purpose and decisions, settle what can be found out, show you how the results differ for what is left to you, and so cut rework from the agent deciding alone or from missing confirmation.
 
 How it works:
 
-- Claude runs `/beh-ask:ask` in a separate, read-only context before asking
-- Claude shows the current state and the list of decisions in its reply, then asks up to four questions at a time with AskUserQuestion
-- The list and your answers are kept in `tmp/claude/beh-ask_*.md` in your project while questions remain, and the file is deleted at the end. One entry per check (the question, whether it was asked and why, what Claude did) is kept in `tmp/claude/beh-ask.log.md`, so you can see later whether not asking was right. Consider adding `tmp/claude/` to your `.gitignore`
+- When Claude calls AskUserQuestion, a hook starts an analyst: a separate Claude that can only read and search. It gets the question, the conversation, your `CLAUDE.md` and memory files, and the project. Claude does not have to call anything, and the analyst's result does not pass through Claude
+- A script checks what the analyst says before using it: a quote must be in your own messages or instruction files, a code location must hold the quoted text, and Claude's options must not be lost. What it cannot confirm is removed, and you are told how many were
+- If the question is asked, the hook replaces the dialog's content with the analyst's question and options. One decision is asked at a time
+- If it does not have to be asked, the hook refuses the call and shows you a line that starts with `beh-ask: not asked:`
+- If the analyst cannot be used, the question is shown as Claude wrote it, with a line that says it was not prepared
+- Every run adds a line to `~/.claude/beh-ask-state/hook.log`; the files the analyst was given and its answer are kept under `~/.claude/beh-ask-state/work/`, so you can see later what a question was prepared from
 
-Before you install it, note that it changes every session, not only when you call it:
+Before you install it, note that it changes every session:
 
-- A hook blocks AskUserQuestion until the question has been through `/beh-ask:ask`
-- A hook checks Claude's final reply, and sends it back through `/beh-ask:ask` if it asks you to decide or answer in plain text
-- A hook adds a short instruction to every prompt you send, asking Claude to give options with AskUserQuestion rather than in its reply
-- Each question takes extra time and model usage, more as it contains more decisions
+- Every AskUserQuestion call waits for the analyst, about a minute in our runs, and uses model usage for it (model `opus`; set `BEH_ASK_MODEL` to change it)
+- A hook checks every final reply of Claude's: a separate Claude is asked whether the reply asks you something in plain text, or stops with something open (not done, not verified, not applied) without asking and without saying what comes next. Either way the hook starts the analyst on it. If your own words already say to go on, Claude is sent on with the next step, and you are shown which words; otherwise the hook prepares the decision that is yours. For a question in plain text, the hook starts the analyst on that question too, and shows you the prepared question and options under the reply (about 40 seconds in our one run); you answer in your next message. It does not count on Claude to ask again as a dialog. If the analyst finds it does not have to be asked, you are told, and Claude is sent on with what to do instead, at most three times in a row
+- A hook adds a short instruction to every prompt you send, asking Claude to ask with AskUserQuestion
 
-It is a set of instructions to a model; Claude may not follow them. The reply check looks for wording such as "should I" or 「てよいか」, so a question worded otherwise gets through, and a reply that only mentions such wording outside quotes is sent back once. To stop it, uninstall or disable the beh-ask plugin; beh keeps working.
+What it cannot do: the analyst and the reply check are models and can be wrong; the script confirms that quotes and code locations exist, not that the conclusion drawn from them is right. Claude deciding alone without asking at all is not covered. To stop it, uninstall or disable the beh-ask plugin; beh keeps working.
 
 ## Requirements
 
 - Claude Code
 - git
 - `gh` (GitHub CLI), logged in, when specifying GitHub PR or issue numbers
-- For beh-ask: `bash` and `grep`, which its hook runs. On Windows, Git Bash
+- For beh-ask: `python3` and the `claude` command on your PATH, which its hooks run
 
 ## Installation
 
@@ -98,11 +100,13 @@ skills/beh/
     └── output-template.md        output template and writing rules
 plugins/beh-ask/                  the experimental beh-ask plugin
 ├── .claude-plugin/plugin.json
-├── skills/ask/SKILL.md           checks whether to ask, splits options into decisions and compares them
 ├── hooks/hooks.json              UserPromptSubmit, PreToolUse (AskUserQuestion) and Stop hooks
 └── scripts/
-    ├── check-ask.sh              lets AskUserQuestion through only after /beh-ask:ask
-    └── check-stop.sh             sends a reply that asks in plain text back through /beh-ask:ask
+    ├── check-ask.py              starts the analyst for an AskUserQuestion call, checks its grounds, replaces the dialog or refuses
+    ├── analyst.md                the analyst's instructions
+    ├── check-stop.py             the Stop hook: prepares a question asked in plain text and shows it under the reply
+    ├── stop-judge.md             the instructions for that check
+    └── behask.py                 shared: log, conversation record, the analyst run and the checks on its result
 ```
 
 ## License

@@ -1,7 +1,7 @@
 {
   "name": "beh-ask",
-  "version": "0.2.1",
-  "description": "Experimental: before Claude gives you options to choose from, splits them into the decisions they contain and shows what each option leads to. Adds hooks to every session; slow and costly.",
+  "version": "0.3.0",
+  "description": "Experimental: when Claude is about to ask you to choose, a hook has a separate read-only Claude prepare the question: what you are deciding, what each option changes, with code locations. What you or the code already settled is not asked. Adds hooks to every session; slow and costly.",
   "author": {
     "name": "Kazumi ASAKURA"
   },

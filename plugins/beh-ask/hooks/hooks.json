@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'beh-ask plugin: when you give the user options to choose from, run the beh-ask:ask skill first and ask with the AskUserQuestion tool, not as options in your reply. Write the state and the list of decisions that beh-ask:ask returns in your reply, without their options.'"
+            "command": "echo 'beh-ask plugin: when the user has to decide something, ask with AskUserQuestion: one decision per call, the candidates themselves as the options. Before the user sees it, a hook prepares the question from the conversation and the code, and may tell you not to ask.'"
           }
         ]
       }
@@ -16,7 +16,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/check-ask.sh\""
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/check-ask.py\"",
+            "timeout": 600
           }
         ]
       }
@@ -26,7 +27,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/check-stop.sh\""
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/check-stop.py\"",
+            "timeout": 600
           }
         ]
       }
